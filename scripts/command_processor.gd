@@ -170,11 +170,11 @@ func climb(direction: String) -> String:
 			if target == null:
 				continue
 
-			if direction == "up" and target.deck_number < current_room.deck_number:
+			if direction == "up" and target.deck_number > current_room.deck_number:
 				destination = target
 				break
 
-			if direction == "down" and target.deck_number > current_room.deck_number:
+			if direction == "down" and target.deck_number < current_room.deck_number:
 				destination = target
 				break
 
