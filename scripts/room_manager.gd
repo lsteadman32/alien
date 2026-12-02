@@ -97,6 +97,13 @@ func _ready() -> void:
 	if junction_a3 != null and junction_b3 != null:
 		connect_ladder(junction_a3, junction_b3)
 
+	#Stairway rooms.
+	var stairway1 := _find_ship_room("USCSS_Kinship", "Stairway1")
+	var stairway2 := _find_ship_room("USCSS_Kinship", "Stairway2")
+	
+	if stairway1 != null and stairway2 != null:
+		connect_stairs(stairway1, stairway2)
+
 	# Door locks.
 	var airlock := _find_ship_room("USCSS_Thessaly", "ThessalyAirlock")
 	var umbilical := _find_ship_room("USCSS_Thessaly", "Umbilical")
@@ -147,6 +154,18 @@ func connect_ladder(a: GameRoom, b: GameRoom) -> void:
 	
 	if not b.ladder_exits.has(exit_b):
 		b.ladder_exits.append(exit_b)
+
+func connect_stairs(a: GameRoom, b: GameRoom) -> void:
+	connect_rooms(a, b)
+	
+	var exit_a: String = b.room_name.to_lower()
+	var exit_b: String = a.room_name.to_lower()
+	
+	if not a.stair_exits.has(exit_a):
+		a.stair_exits.append(exit_a)
+	
+	if not b.stair_exits.has(exit_b):
+		b.stair_exits.append(exit_b)
 
 func lock_exit(a: GameRoom, b: GameRoom, key_id: String) -> void:
 	a.locked_exits[b.room_name.to_lower()] = key_id

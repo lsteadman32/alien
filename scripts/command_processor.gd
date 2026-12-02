@@ -143,26 +143,46 @@ func go(second_word: String) -> String:
 
 func climb(direction: String) -> String:
 	if direction not in ["up", "down"]:
-		return "Climb where? Try 'climb up' or 'climb down'."
-	
+		return "Go where? Try 'go up' or 'go down'."
+
 	var destination: GameRoom = null
+
+	# Check ladders first.
 	for exit_name in current_room.ladder_exits:
 		var target: GameRoom = current_room.get_exit(exit_name)
-	
+
 		if target == null:
 			continue
-		
-		if direction == "up" and target.deck_number < current_room.deck_number:
+
+		if direction == "up" and target.deck_number > current_room.deck_number:
 			destination = target
 			break
-		
-		if direction == "down" and target.deck_number > current_room.deck_number:
+
+		if direction == "down" and target.deck_number < current_room.deck_number:
 			destination = target
 			break
+
+	# If no ladder is available, check stairs.
 	if destination == null:
-		return "There is no ladder leading %s from here." % direction
-	
+		for exit_name in current_room.stair_exits:
+			var target: GameRoom = current_room.get_exit(exit_name)
+
+			if target == null:
+				continue
+
+			if direction == "up" and target.deck_number < current_room.deck_number:
+				destination = target
+				break
+
+			if direction == "down" and target.deck_number > current_room.deck_number:
+				destination = target
+				break
+
+	if destination == null:
+		return "There is no way leading %s from here." % direction
+
 	return move_to(destination)
+
 
 func lock(target: String) -> String:
 	if target == "":

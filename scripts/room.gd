@@ -5,7 +5,7 @@ class_name GameRoom
 
 @export_group("Map Settings")
 @export var ship_id: String = "thessaly"
-@export_range(1,20) var deck_number: int = 1
+@export_range(-10,20) var deck_number: int = 1
 @export var map_position: Vector2i = Vector2i.ZERO
 
 @export_group("Stealth Settings")
@@ -34,6 +34,7 @@ var sparks_played: bool = false
 @export var exits: Dictionary = {}
 @export var locked_exits: Dictionary = {}
 var ladder_exits: Array[String] = []
+var stair_exits: Array[String] = []
 @export var items: Array[String] = []
 @export var ambient_sound: AudioStream
 @export var background: Texture2D
