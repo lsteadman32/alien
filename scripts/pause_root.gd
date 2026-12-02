@@ -2,6 +2,7 @@ extends Control
 
 var pause_key_armed: bool = true
 signal resume_requested
+signal pause_requested
 
 func _on_resume_pressed() -> void:
 	print("resume")
@@ -51,6 +52,10 @@ func _process(_delta: float) -> void:
 		pause_key_armed = true
 		return
 	
-	if visible and pause_key_armed and Input.is_action_just_pressed("pause"):
+	if pause_key_armed and Input.is_action_just_pressed("pause"):
 		pause_key_armed = false
-		resume_requested.emit()
+		
+		if visible:
+			resume_requested.emit()
+		else:
+			pause_requested.emit()

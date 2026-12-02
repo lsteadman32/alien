@@ -15,6 +15,9 @@ var drag_start_position := Vector2.ZERO
 var drag_start_offset := Vector2.ZERO
 var map_pan_offset := Vector2.ZERO
 
+var recenter_button: Button
+var close_button: Button
+
 const MAP_MARGIN := 60.0
 const MAP_HEADER_HEIGHT := 90.0
 const ROOM_RADIUS := 9.0
@@ -34,8 +37,8 @@ func _ready() -> void:
 	header.anchor_right = 0.5
 	header.anchor_top = 0.0
 	header.anchor_bottom = 0.0
-	header.offset_left = -115
-	header.offset_right = 115
+	header.offset_left = -235
+	header.offset_right = 235
 	header.offset_top = 20
 	header.offset_bottom = 60
 	header.alignment = BoxContainer.ALIGNMENT_CENTER
@@ -62,6 +65,20 @@ func _ready() -> void:
 	next_button.focus_mode = Control.FOCUS_NONE
 	next_button.pressed.connect(_next_deck)
 	header.add_child(next_button)
+	
+	recenter_button = Button.new()
+	recenter_button.text = "Current Room"
+	recenter_button.custom_minimum_size = Vector2(80, 36)
+	recenter_button.focus_mode = Control.FOCUS_NONE
+	recenter_button.pressed.connect(_recenter_map)
+	header.add_child(recenter_button)
+	
+	close_button = Button.new()
+	close_button.text = "X"
+	close_button.custom_minimum_size =Vector2(36, 36)
+	close_button.focus_mode = Control.FOCUS_NONE
+	close_button.pressed.connect(_close_map)
+	header.add_child(close_button)
 
 func _refresh_available_decks() -> void:
 	if current_room == null:
@@ -128,6 +145,10 @@ func center_on_current_room() -> void:
 	
 	view_center_room = current_room
 	queue_redraw()
+
+func _recenter_map() -> void:
+	map_pan_offset = Vector2.ZERO
+	center_on_current_room()
 
 func set_deck(deck: int) -> void:
 	if not available_decks.has(deck):
@@ -377,7 +398,7 @@ func _gui_input(event: InputEvent) -> void:
 			if event.pressed:
 				is_dragging = true
 				drag_start_position = event.position
-				drag_start_offset + map_pan_offset
+				drag_start_offset = map_pan_offset
 			else:
 				is_dragging = false
 	
@@ -386,3 +407,6 @@ func _gui_input(event: InputEvent) -> void:
 			event.position - drag_start_position
 		)
 		queue_redraw()
+
+func _close_map() -> void:
+	hide()

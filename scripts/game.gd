@@ -33,6 +33,7 @@ var paused = false
 func _ready() -> void:
 	crt_overlay.visible = SettingsManager.crt_enabled
 	$PauseLayer/PauseRoot.resume_requested.connect(resume_game_input)
+	$PauseLayer/PauseRoot.pause_requested.connect(pauseMenu)
 	
 	scroll.get_v_scroll_bar().changed.connect(_scroll_to_bottom)
 
@@ -105,11 +106,8 @@ func display_next_xenomorph_event() -> void:
 	handle_response_generated(message)
 
 func _process(_delta):
-	if Input.is_action_just_pressed("pause"):
-		if map_display.visible:
-			_close_map()
-			return
-		pauseMenu()
+	if Input.is_action_just_pressed("pause") and map_display.visible:
+		_close_map()
 
 func _close_map() -> void:
 	map_display.hide()
