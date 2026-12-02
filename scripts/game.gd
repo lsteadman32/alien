@@ -105,10 +105,6 @@ func display_next_xenomorph_event() -> void:
 	
 	handle_response_generated(message)
 
-func _process(_delta):
-	if Input.is_action_just_pressed("pause") and map_display.visible:
-		_close_map()
-
 func _close_map() -> void:
 	map_display.hide()
 	

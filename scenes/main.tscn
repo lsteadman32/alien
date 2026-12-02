@@ -492,24 +492,9 @@ room_description = "You can climb up to Deck 1 from here."
 
 [node name="USCSS_Kinship" type="Node" parent="RoomManager" unique_id=1976474899]
 
-[node name="Deck1" type="Node" parent="RoomManager/USCSS_Kinship" unique_id=76482413]
+[node name="SubDeck" type="Node" parent="RoomManager/USCSS_Kinship" unique_id=1823844467]
 
-[node name="KinshipAirlock" parent="RoomManager/USCSS_Kinship/Deck1" unique_id=1016006843 instance=ExtResource("3_jyhfs")]
-visible = true
-anchors_preset = 0
-anchor_right = 0.0
-anchor_bottom = 0.0
-offset_left = 1588.0
-offset_top = -798.0
-offset_right = 1838.0
-offset_bottom = -598.0
-grow_horizontal = 1
-grow_vertical = 1
-ship_id = "kinship"
-map_position = Vector2i(800, -400)
-room_name = "USCSS Kinship Airlock"
-
-[node name="EVAPrepRoom" parent="RoomManager/USCSS_Kinship/Deck1" unique_id=822383082 instance=ExtResource("3_jyhfs")]
+[node name="EVAPrepRoom" parent="RoomManager/USCSS_Kinship/SubDeck" unique_id=761640253 instance=ExtResource("3_jyhfs")]
 visible = true
 anchors_preset = 0
 anchor_right = 0.0
@@ -524,8 +509,9 @@ ship_id = "kinship"
 map_position = Vector2i(1100, -400)
 room_name = "EVA Prep Room"
 room_description = "EVA suits line the left wall with helmets and cables neatly placed atop each suit."
+metadata/_edit_use_anchors_ = true
 
-[node name="MedicalBay" parent="RoomManager/USCSS_Kinship/Deck1" unique_id=1060993173 instance=ExtResource("3_jyhfs")]
+[node name="MedicalBay" parent="RoomManager/USCSS_Kinship/SubDeck" unique_id=1062134316 instance=ExtResource("3_jyhfs")]
 visible = true
 anchors_preset = 0
 anchor_right = 0.0
@@ -539,8 +525,9 @@ grow_vertical = 1
 ship_id = "kinship"
 map_position = Vector2i(1100, -500)
 room_name = "Medical Bay"
+metadata/_edit_use_anchors_ = true
 
-[node name="MedStorage" parent="RoomManager/USCSS_Kinship/Deck1" unique_id=369236676 instance=ExtResource("3_jyhfs")]
+[node name="MedStorage" parent="RoomManager/USCSS_Kinship/SubDeck" unique_id=1095942857 instance=ExtResource("3_jyhfs")]
 visible = true
 anchors_preset = 0
 anchor_right = 0.0
@@ -554,8 +541,9 @@ grow_vertical = 1
 ship_id = "kinship"
 map_position = Vector2i(1100, -600)
 room_name = "Medical Storage"
+metadata/_edit_use_anchors_ = true
 
-[node name="FitnessCenter" parent="RoomManager/USCSS_Kinship/Deck1" unique_id=1236121689 instance=ExtResource("3_jyhfs")]
+[node name="FitnessCenter" parent="RoomManager/USCSS_Kinship/SubDeck" unique_id=1558142013 instance=ExtResource("3_jyhfs")]
 visible = true
 anchors_preset = 0
 anchor_right = 0.0
@@ -569,8 +557,9 @@ grow_vertical = 1
 ship_id = "kinship"
 map_position = Vector2i(1300, -500)
 room_name = "Fitness Center"
+metadata/_edit_use_anchors_ = true
 
-[node name="Laundry" parent="RoomManager/USCSS_Kinship/Deck1" unique_id=1540551324 instance=ExtResource("3_jyhfs")]
+[node name="Laundry" parent="RoomManager/USCSS_Kinship/SubDeck" unique_id=1165439273 instance=ExtResource("3_jyhfs")]
 visible = true
 anchors_preset = 0
 anchor_right = 0.0
@@ -584,8 +573,9 @@ grow_vertical = 1
 ship_id = "kinship"
 map_position = Vector2i(1300, -600)
 room_name = "Laundry"
+metadata/_edit_use_anchors_ = true
 
-[node name="ObservationDeck" parent="RoomManager/USCSS_Kinship/Deck1" unique_id=1672558479 instance=ExtResource("3_jyhfs")]
+[node name="ObservationDeck" parent="RoomManager/USCSS_Kinship/SubDeck" unique_id=970234677 instance=ExtResource("3_jyhfs")]
 visible = true
 anchors_preset = 0
 anchor_right = 0.0
@@ -599,8 +589,9 @@ grow_vertical = 1
 ship_id = "kinship"
 map_position = Vector2i(1500, -750)
 room_name = "Observation Deck"
+metadata/_edit_use_anchors_ = true
 
-[node name="Security" parent="RoomManager/USCSS_Kinship/Deck1" unique_id=1682786082 instance=ExtResource("3_jyhfs")]
+[node name="Security" parent="RoomManager/USCSS_Kinship/SubDeck" unique_id=1562117642 instance=ExtResource("3_jyhfs")]
 visible = true
 anchors_preset = 0
 anchor_right = 0.0
@@ -614,8 +605,9 @@ grow_vertical = 1
 ship_id = "kinship"
 map_position = Vector2i(1100, -300)
 room_name = "Security"
+metadata/_edit_use_anchors_ = true
 
-[node name="SecurityStorage" parent="RoomManager/USCSS_Kinship/Deck1" unique_id=1812306632 instance=ExtResource("3_jyhfs")]
+[node name="SecurityStorage" parent="RoomManager/USCSS_Kinship/SubDeck" unique_id=1755343481 instance=ExtResource("3_jyhfs")]
 visible = true
 anchors_preset = 0
 anchor_right = 0.0
@@ -629,8 +621,9 @@ grow_vertical = 1
 ship_id = "kinship"
 map_position = Vector2i(1300, -300)
 room_name = "Security Storage"
+metadata/_edit_use_anchors_ = true
 
-[node name="AdminOffices" parent="RoomManager/USCSS_Kinship/Deck1" unique_id=723840929 instance=ExtResource("3_jyhfs")]
+[node name="AdminOffices" parent="RoomManager/USCSS_Kinship/SubDeck" unique_id=766994149 instance=ExtResource("3_jyhfs")]
 visible = true
 anchors_preset = 0
 anchor_right = 0.0
@@ -644,8 +637,9 @@ grow_vertical = 1
 ship_id = "kinship"
 map_position = Vector2i(1900, -400)
 room_name = "Administration Office"
+metadata/_edit_use_anchors_ = true
 
-[node name="Kitchen" parent="RoomManager/USCSS_Kinship/Deck1" unique_id=566588116 instance=ExtResource("3_jyhfs")]
+[node name="Kitchen" parent="RoomManager/USCSS_Kinship/SubDeck" unique_id=309455521 instance=ExtResource("3_jyhfs")]
 visible = true
 anchors_preset = 0
 anchor_right = 0.0
@@ -659,8 +653,9 @@ grow_vertical = 1
 ship_id = "kinship"
 map_position = Vector2i(1700, -500)
 room_name = "Kitchen"
+metadata/_edit_use_anchors_ = true
 
-[node name="CrewLounge" parent="RoomManager/USCSS_Kinship/Deck1" unique_id=670095042 instance=ExtResource("3_jyhfs")]
+[node name="CrewLounge" parent="RoomManager/USCSS_Kinship/SubDeck" unique_id=937580960 instance=ExtResource("3_jyhfs")]
 visible = true
 anchors_preset = 0
 anchor_right = 0.0
@@ -674,8 +669,9 @@ grow_vertical = 1
 ship_id = "kinship"
 map_position = Vector2i(1700, -600)
 room_name = "Crew Lounge"
+metadata/_edit_use_anchors_ = true
 
-[node name="OfficerQuarters" parent="RoomManager/USCSS_Kinship/Deck1" unique_id=613149863 instance=ExtResource("3_jyhfs")]
+[node name="OfficerQuarters" parent="RoomManager/USCSS_Kinship/SubDeck" unique_id=1277522386 instance=ExtResource("3_jyhfs")]
 visible = true
 anchors_preset = 0
 anchor_right = 0.0
@@ -689,8 +685,9 @@ grow_vertical = 1
 ship_id = "kinship"
 map_position = Vector2i(1900, -500)
 room_name = "Officer's Quarters"
+metadata/_edit_use_anchors_ = true
 
-[node name="ResearchCrewQuarters" parent="RoomManager/USCSS_Kinship/Deck1" unique_id=1182220464 instance=ExtResource("3_jyhfs")]
+[node name="ResearchCrewQuarters" parent="RoomManager/USCSS_Kinship/SubDeck" unique_id=44161009 instance=ExtResource("3_jyhfs")]
 visible = true
 anchors_preset = 0
 anchor_right = 0.0
@@ -704,8 +701,9 @@ grow_vertical = 1
 ship_id = "kinship"
 map_position = Vector2i(1900, -600)
 room_name = "Research Crew Quarters"
+metadata/_edit_use_anchors_ = true
 
-[node name="ElectricalRoom" parent="RoomManager/USCSS_Kinship/Deck1" unique_id=1064695523 instance=ExtResource("3_jyhfs")]
+[node name="ElectricalRoom" parent="RoomManager/USCSS_Kinship/SubDeck" unique_id=1804288861 instance=ExtResource("3_jyhfs")]
 visible = true
 anchors_preset = 0
 anchor_right = 0.0
@@ -719,8 +717,9 @@ grow_vertical = 1
 ship_id = "kinship"
 map_position = Vector2i(1700, -300)
 room_name = "Electrical Room"
+metadata/_edit_use_anchors_ = true
 
-[node name="EngineeringAuxStorage" parent="RoomManager/USCSS_Kinship/Deck1" unique_id=69040626 instance=ExtResource("3_jyhfs")]
+[node name="EngineeringAuxStorage" parent="RoomManager/USCSS_Kinship/SubDeck" unique_id=1362963726 instance=ExtResource("3_jyhfs")]
 visible = true
 anchors_preset = 0
 anchor_right = 0.0
@@ -734,8 +733,9 @@ grow_vertical = 1
 ship_id = "kinship"
 map_position = Vector2i(1900, -300)
 room_name = "Auxiliary Engineering Storage"
+metadata/_edit_use_anchors_ = true
 
-[node name="Stairway1" parent="RoomManager/USCSS_Kinship/Deck1" unique_id=239657102 instance=ExtResource("3_jyhfs")]
+[node name="Stairway1" parent="RoomManager/USCSS_Kinship/SubDeck" unique_id=1414559854 instance=ExtResource("3_jyhfs")]
 visible = true
 anchors_preset = 0
 anchor_right = 0.0
@@ -747,7 +747,275 @@ offset_bottom = -317.0
 grow_horizontal = 1
 grow_vertical = 1
 ship_id = "kinship"
-map_position = Vector2i(2100, -300)
+map_position = Vector2i(2500, -300)
+room_name = "Deck 1 Stairwell"
+room_description = "As you walk into the stairwell you see painted in large block letters on the wall across from you:
+
+DECK 2 ⬆
+ENGINEERING ⬇"
+short_description = "DECK 2 ⬆
+ENGINEERING ⬇"
+metadata/_edit_use_anchors_ = true
+
+[node name="CentralAtrium" parent="RoomManager/USCSS_Kinship/SubDeck" unique_id=1520267270 instance=ExtResource("3_jyhfs")]
+visible = true
+anchors_preset = 0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = 2845.0
+offset_top = -1195.0
+offset_right = 3095.0
+offset_bottom = -995.0
+grow_horizontal = 1
+grow_vertical = 1
+scale = Vector2(1, 3.4400012)
+ship_id = "kinship"
+map_position = Vector2i(1500, -450)
+room_name = "Central Atrium"
+items = Array[String](["medical officer credentials"])
+metadata/_edit_use_anchors_ = true
+
+[node name="Deck1" type="Node" parent="RoomManager/USCSS_Kinship" unique_id=76482413]
+
+[node name="EVAPrepRoom" parent="RoomManager/USCSS_Kinship/Deck1" unique_id=822383082 instance=ExtResource("3_jyhfs")]
+visible = true
+anchors_preset = 0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = 1979.0
+offset_top = 1290.0
+offset_right = 2229.0
+offset_bottom = 1490.0
+grow_horizontal = 1
+grow_vertical = 1
+ship_id = "kinship"
+map_position = Vector2i(1100, -400)
+room_name = "EVA Prep Room"
+room_description = "EVA suits line the left wall with helmets and cables neatly placed atop each suit."
+
+[node name="MedicalBay" parent="RoomManager/USCSS_Kinship/Deck1" unique_id=1060993173 instance=ExtResource("3_jyhfs")]
+visible = true
+anchors_preset = 0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = 1976.0
+offset_top = 949.0
+offset_right = 2226.0
+offset_bottom = 1149.0
+grow_horizontal = 1
+grow_vertical = 1
+ship_id = "kinship"
+map_position = Vector2i(1100, -500)
+room_name = "Medical Bay"
+
+[node name="MedStorage" parent="RoomManager/USCSS_Kinship/Deck1" unique_id=369236676 instance=ExtResource("3_jyhfs")]
+visible = true
+anchors_preset = 0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = 1974.0
+offset_top = 681.0
+offset_right = 2224.0
+offset_bottom = 881.0
+grow_horizontal = 1
+grow_vertical = 1
+ship_id = "kinship"
+map_position = Vector2i(1100, -600)
+room_name = "Medical Storage"
+
+[node name="FitnessCenter" parent="RoomManager/USCSS_Kinship/Deck1" unique_id=1236121689 instance=ExtResource("3_jyhfs")]
+visible = true
+anchors_preset = 0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = 2355.0
+offset_top = 949.0
+offset_right = 2605.0
+offset_bottom = 1149.0
+grow_horizontal = 1
+grow_vertical = 1
+ship_id = "kinship"
+map_position = Vector2i(1300, -500)
+room_name = "Fitness Center"
+
+[node name="Laundry" parent="RoomManager/USCSS_Kinship/Deck1" unique_id=1540551324 instance=ExtResource("3_jyhfs")]
+visible = true
+anchors_preset = 0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = 2355.0
+offset_top = 683.0
+offset_right = 2605.0
+offset_bottom = 883.0
+grow_horizontal = 1
+grow_vertical = 1
+ship_id = "kinship"
+map_position = Vector2i(1300, -600)
+room_name = "Laundry"
+
+[node name="ObservationDeck" parent="RoomManager/USCSS_Kinship/Deck1" unique_id=1672558479 instance=ExtResource("3_jyhfs")]
+visible = true
+anchors_preset = 0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = 2843.0
+offset_top = 444.0
+offset_right = 3093.0
+offset_bottom = 644.0
+grow_horizontal = 1
+grow_vertical = 1
+ship_id = "kinship"
+map_position = Vector2i(1500, -750)
+room_name = "Observation Deck"
+
+[node name="Security" parent="RoomManager/USCSS_Kinship/Deck1" unique_id=1682786082 instance=ExtResource("3_jyhfs")]
+visible = true
+anchors_preset = 0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = 1983.0
+offset_top = 1577.0
+offset_right = 2233.0
+offset_bottom = 1777.0
+grow_horizontal = 1
+grow_vertical = 1
+ship_id = "kinship"
+map_position = Vector2i(1100, -300)
+room_name = "Security"
+
+[node name="SecurityStorage" parent="RoomManager/USCSS_Kinship/Deck1" unique_id=1812306632 instance=ExtResource("3_jyhfs")]
+visible = true
+anchors_preset = 0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = 2362.0
+offset_top = 1577.0
+offset_right = 2612.0
+offset_bottom = 1777.0
+grow_horizontal = 1
+grow_vertical = 1
+ship_id = "kinship"
+map_position = Vector2i(1300, -300)
+room_name = "Security Storage"
+
+[node name="AdminOffices" parent="RoomManager/USCSS_Kinship/Deck1" unique_id=723840929 instance=ExtResource("3_jyhfs")]
+visible = true
+anchors_preset = 0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = 3633.0
+offset_top = 1287.0
+offset_right = 3883.0
+offset_bottom = 1487.0
+grow_horizontal = 1
+grow_vertical = 1
+ship_id = "kinship"
+map_position = Vector2i(1900, -400)
+room_name = "Administration Office"
+
+[node name="Kitchen" parent="RoomManager/USCSS_Kinship/Deck1" unique_id=566588116 instance=ExtResource("3_jyhfs")]
+visible = true
+anchors_preset = 0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = 3244.0
+offset_top = 946.0
+offset_right = 3494.0
+offset_bottom = 1146.0
+grow_horizontal = 1
+grow_vertical = 1
+ship_id = "kinship"
+map_position = Vector2i(1700, -500)
+room_name = "Kitchen"
+
+[node name="CrewLounge" parent="RoomManager/USCSS_Kinship/Deck1" unique_id=670095042 instance=ExtResource("3_jyhfs")]
+visible = true
+anchors_preset = 0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = 3242.0
+offset_top = 678.0
+offset_right = 3492.0
+offset_bottom = 878.0
+grow_horizontal = 1
+grow_vertical = 1
+ship_id = "kinship"
+map_position = Vector2i(1700, -600)
+room_name = "Crew Lounge"
+
+[node name="OfficerQuarters" parent="RoomManager/USCSS_Kinship/Deck1" unique_id=613149863 instance=ExtResource("3_jyhfs")]
+visible = true
+anchors_preset = 0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = 3623.0
+offset_top = 946.0
+offset_right = 3873.0
+offset_bottom = 1146.0
+grow_horizontal = 1
+grow_vertical = 1
+ship_id = "kinship"
+map_position = Vector2i(1900, -500)
+room_name = "Officer's Quarters"
+
+[node name="ResearchCrewQuarters" parent="RoomManager/USCSS_Kinship/Deck1" unique_id=1182220464 instance=ExtResource("3_jyhfs")]
+visible = true
+anchors_preset = 0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = 3623.0
+offset_top = 680.0
+offset_right = 3873.0
+offset_bottom = 880.0
+grow_horizontal = 1
+grow_vertical = 1
+ship_id = "kinship"
+map_position = Vector2i(1900, -600)
+room_name = "Research Crew Quarters"
+
+[node name="ElectricalRoom" parent="RoomManager/USCSS_Kinship/Deck1" unique_id=1064695523 instance=ExtResource("3_jyhfs")]
+visible = true
+anchors_preset = 0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = 3251.0
+offset_top = 1574.0
+offset_right = 3501.0
+offset_bottom = 1774.0
+grow_horizontal = 1
+grow_vertical = 1
+ship_id = "kinship"
+map_position = Vector2i(1700, -300)
+room_name = "Electrical Room"
+
+[node name="EngineeringAuxStorage" parent="RoomManager/USCSS_Kinship/Deck1" unique_id=69040626 instance=ExtResource("3_jyhfs")]
+visible = true
+anchors_preset = 0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = 3630.0
+offset_top = 1574.0
+offset_right = 3880.0
+offset_bottom = 1774.0
+grow_horizontal = 1
+grow_vertical = 1
+ship_id = "kinship"
+map_position = Vector2i(1900, -300)
+room_name = "Auxiliary Engineering Storage"
+
+[node name="Stairway1" parent="RoomManager/USCSS_Kinship/Deck1" unique_id=239657102 instance=ExtResource("3_jyhfs")]
+visible = true
+anchors_preset = 0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = 4005.0
+offset_top = 1574.0
+offset_right = 4255.0
+offset_bottom = 1774.0
+grow_horizontal = 1
+grow_vertical = 1
+ship_id = "kinship"
+map_position = Vector2i(2500, -300)
 room_name = "Deck 1 Stairwell"
 room_description = "As you walk into the stairwell you see painted in large block letters on the wall across from you:
 
@@ -762,9 +1030,9 @@ anchors_preset = 0
 anchor_right = 0.0
 anchor_bottom = 0.0
 offset_left = 2845.0
-offset_top = -1195.0
+offset_top = 896.0
 offset_right = 3095.0
-offset_bottom = -995.0
+offset_bottom = 1096.0
 grow_horizontal = 1
 grow_vertical = 1
 scale = Vector2(1, 3.4400012)
@@ -781,9 +1049,9 @@ anchors_preset = 0
 anchor_right = 0.0
 anchor_bottom = 0.0
 offset_left = 1979.0
-offset_top = -2792.0
+offset_top = -3169.0
 offset_right = 2229.0
-offset_bottom = -2592.0
+offset_bottom = -2969.0
 grow_horizontal = 1
 grow_vertical = 1
 ship_id = "kinship"
@@ -798,9 +1066,9 @@ anchors_preset = 0
 anchor_right = 0.0
 anchor_bottom = 0.0
 offset_left = 1976.0
-offset_top = -3133.0
+offset_top = -3510.0
 offset_right = 2226.0
-offset_bottom = -2933.0
+offset_bottom = -3310.0
 grow_horizontal = 1
 grow_vertical = 1
 ship_id = "kinship"
@@ -814,9 +1082,9 @@ anchors_preset = 0
 anchor_right = 0.0
 anchor_bottom = 0.0
 offset_left = 1974.0
-offset_top = -3401.0
+offset_top = -3778.0
 offset_right = 2224.0
-offset_bottom = -3201.0
+offset_bottom = -3578.0
 grow_horizontal = 1
 grow_vertical = 1
 ship_id = "kinship"
@@ -830,9 +1098,9 @@ anchors_preset = 0
 anchor_right = 0.0
 anchor_bottom = 0.0
 offset_left = 2355.0
-offset_top = -3133.0
+offset_top = -3510.0
 offset_right = 2605.0
-offset_bottom = -2933.0
+offset_bottom = -3310.0
 grow_horizontal = 1
 grow_vertical = 1
 ship_id = "kinship"
@@ -846,9 +1114,9 @@ anchors_preset = 0
 anchor_right = 0.0
 anchor_bottom = 0.0
 offset_left = 2355.0
-offset_top = -3399.0
+offset_top = -3776.0
 offset_right = 2605.0
-offset_bottom = -3199.0
+offset_bottom = -3576.0
 grow_horizontal = 1
 grow_vertical = 1
 ship_id = "kinship"
@@ -862,9 +1130,9 @@ anchors_preset = 0
 anchor_right = 0.0
 anchor_bottom = 0.0
 offset_left = 2843.0
-offset_top = -3638.0
+offset_top = -4015.0
 offset_right = 3093.0
-offset_bottom = -3438.0
+offset_bottom = -3815.0
 grow_horizontal = 1
 grow_vertical = 1
 ship_id = "kinship"
@@ -878,9 +1146,9 @@ anchors_preset = 0
 anchor_right = 0.0
 anchor_bottom = 0.0
 offset_left = 1983.0
-offset_top = -2505.0
+offset_top = -2882.0
 offset_right = 2233.0
-offset_bottom = -2305.0
+offset_bottom = -2682.0
 grow_horizontal = 1
 grow_vertical = 1
 ship_id = "kinship"
@@ -894,9 +1162,9 @@ anchors_preset = 0
 anchor_right = 0.0
 anchor_bottom = 0.0
 offset_left = 2362.0
-offset_top = -2505.0
+offset_top = -2882.0
 offset_right = 2612.0
-offset_bottom = -2305.0
+offset_bottom = -2682.0
 grow_horizontal = 1
 grow_vertical = 1
 ship_id = "kinship"
@@ -910,9 +1178,9 @@ anchors_preset = 0
 anchor_right = 0.0
 anchor_bottom = 0.0
 offset_left = 3633.0
-offset_top = -2795.0
+offset_top = -3172.0
 offset_right = 3883.0
-offset_bottom = -2595.0
+offset_bottom = -2972.0
 grow_horizontal = 1
 grow_vertical = 1
 ship_id = "kinship"
@@ -926,9 +1194,9 @@ anchors_preset = 0
 anchor_right = 0.0
 anchor_bottom = 0.0
 offset_left = 3244.0
-offset_top = -3136.0
+offset_top = -3513.0
 offset_right = 3494.0
-offset_bottom = -2936.0
+offset_bottom = -3313.0
 grow_horizontal = 1
 grow_vertical = 1
 ship_id = "kinship"
@@ -942,9 +1210,9 @@ anchors_preset = 0
 anchor_right = 0.0
 anchor_bottom = 0.0
 offset_left = 3242.0
-offset_top = -3404.0
+offset_top = -3781.0
 offset_right = 3492.0
-offset_bottom = -3204.0
+offset_bottom = -3581.0
 grow_horizontal = 1
 grow_vertical = 1
 ship_id = "kinship"
@@ -958,9 +1226,9 @@ anchors_preset = 0
 anchor_right = 0.0
 anchor_bottom = 0.0
 offset_left = 3623.0
-offset_top = -3136.0
+offset_top = -3513.0
 offset_right = 3873.0
-offset_bottom = -2936.0
+offset_bottom = -3313.0
 grow_horizontal = 1
 grow_vertical = 1
 ship_id = "kinship"
@@ -974,9 +1242,9 @@ anchors_preset = 0
 anchor_right = 0.0
 anchor_bottom = 0.0
 offset_left = 3623.0
-offset_top = -3402.0
+offset_top = -3779.0
 offset_right = 3873.0
-offset_bottom = -3202.0
+offset_bottom = -3579.0
 grow_horizontal = 1
 grow_vertical = 1
 ship_id = "kinship"
@@ -990,9 +1258,9 @@ anchors_preset = 0
 anchor_right = 0.0
 anchor_bottom = 0.0
 offset_left = 3251.0
-offset_top = -2508.0
+offset_top = -2885.0
 offset_right = 3501.0
-offset_bottom = -2308.0
+offset_bottom = -2685.0
 grow_horizontal = 1
 grow_vertical = 1
 ship_id = "kinship"
@@ -1000,21 +1268,37 @@ deck_number = 2
 map_position = Vector2i(1700, -300)
 room_name = "Electrical Room"
 
-[node name="EngineeringAuxStorage" parent="RoomManager/USCSS_Kinship/Deck2" unique_id=1268890670 instance=ExtResource("3_jyhfs")]
+[node name="ElectricalRoom2" parent="RoomManager/USCSS_Kinship/Deck2" unique_id=1638777334 instance=ExtResource("3_jyhfs")]
+visible = true
+anchors_preset = 0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = 2844.0
+offset_top = -2591.0
+offset_right = 3094.0
+offset_bottom = -2391.0
+grow_horizontal = 1
+grow_vertical = 1
+ship_id = "kinship"
+deck_number = 2
+map_position = Vector2i(1700, -300)
+room_name = "Electrical Room"
+
+[node name="Deck2Engineering" parent="RoomManager/USCSS_Kinship/Deck2" unique_id=1268890670 instance=ExtResource("3_jyhfs")]
 visible = true
 anchors_preset = 0
 anchor_right = 0.0
 anchor_bottom = 0.0
 offset_left = 3630.0
-offset_top = -2508.0
+offset_top = -2885.0
 offset_right = 3880.0
-offset_bottom = -2308.0
+offset_bottom = -2685.0
 grow_horizontal = 1
 grow_vertical = 1
 ship_id = "kinship"
 deck_number = 2
 map_position = Vector2i(1900, -300)
-room_name = "Auxiliary Engineering Storage"
+room_name = "Deck 2 Engineering Storage"
 
 [node name="Stairway2" parent="RoomManager/USCSS_Kinship/Deck2" unique_id=1562412895 instance=ExtResource("3_jyhfs")]
 visible = true
@@ -1022,14 +1306,14 @@ anchors_preset = 0
 anchor_right = 0.0
 anchor_bottom = 0.0
 offset_left = 4005.0
-offset_top = -2508.0
+offset_top = -2885.0
 offset_right = 4255.0
-offset_bottom = -2308.0
+offset_bottom = -2685.0
 grow_horizontal = 1
 grow_vertical = 1
 ship_id = "kinship"
 deck_number = 2
-map_position = Vector2i(2100, -300)
+map_position = Vector2i(2500, -300)
 room_name = "Deck 2 Stairwell"
 
 [node name="CentralAtrium" parent="RoomManager/USCSS_Kinship/Deck2" unique_id=1363314312 instance=ExtResource("3_jyhfs")]
@@ -1038,9 +1322,9 @@ anchors_preset = 0
 anchor_right = 0.0
 anchor_bottom = 0.0
 offset_left = 2845.0
-offset_top = -3186.0
+offset_top = -3563.0
 offset_right = 3095.0
-offset_bottom = -2986.0
+offset_bottom = -3363.0
 grow_horizontal = 1
 grow_vertical = 1
 scale = Vector2(1, 3.4400012)

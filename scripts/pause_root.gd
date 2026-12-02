@@ -48,14 +48,19 @@ func _on_quit_pressed() -> void:
 	get_tree().quit()
 
 func _process(_delta: float) -> void:
-	if not Input.is_action_pressed("pause"):
+	if not Input.is_action_just_pressed("pause"):
 		pause_key_armed = true
 		return
 	
 	if pause_key_armed and Input.is_action_just_pressed("pause"):
 		pause_key_armed = false
-		
-		if get_parent().visible:
-			resume_requested.emit()
-		else:
-			pause_requested.emit()
+	
+	var game = get_tree().current_scene
+	var map_display = game.get_node_or_null("MapLayer/MapDisplay") if game != null else null
+	
+	if map_display != null and map_display.visible:
+		game._close_map()
+	elif get_parent().visible:
+		resume_requested.emit()
+	else:
+		pause_requested.emit()
