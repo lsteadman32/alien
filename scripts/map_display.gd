@@ -3,11 +3,17 @@ extends Control
 
 var room_manager: Node
 var current_room: GameRoom
+var view_center_room: GameRoom
 var selected_deck: int = 1
 var available_decks: Array[int] = []
 var deck_label: Label
 var previous_button: Button
 var next_button: Button
+
+var is_dragging := false
+var drag_start_position := Vector2.ZERO
+var drag_start_offset := Vector2.ZERO
+var map_pan_offset := Vector2.ZERO
 
 const MAP_MARGIN := 60.0
 const MAP_HEADER_HEIGHT := 90.0
@@ -116,6 +122,12 @@ func set_current_room(room: GameRoom) -> void:
 	_update_deck_selector()
 	queue_redraw()
 
+func center_on_current_room() -> void:
+	if current_room == null:
+		return
+	
+	view_center_room = current_room
+	queue_redraw()
 
 func set_deck(deck: int) -> void:
 	if not available_decks.has(deck):
@@ -216,9 +228,18 @@ func _draw() -> void:
 
 	scale_factor = min(scale_factor, 1.0)
 
-	var map_size := layout_size * scale_factor
 	var available_origin := Vector2(MAP_MARGIN, MAP_HEADER_HEIGHT)
-	var map_offset := available_origin + (available_size - map_size) / 2.0
+	var available_center := available_origin + available_size /2.0
+	
+	var center_position := (min_position + max_position) / 2.0
+	
+	if view_center_room != null and room_centers.has(view_center_room):
+		center_position = room_centers[view_center_room]
+	
+	var map_offset := available_center - (
+		(center_position - min_position) * scale_factor
+	)
+	map_offset += map_pan_offset
 
 	var draw_positions: Dictionary = {}
 
@@ -349,3 +370,19 @@ func _draw_umbilical_map() -> void:
 		font_size,
 		COLOR_TEXT
 	)
+
+func _gui_input(event: InputEvent) -> void:
+	if event is InputEventMouseButton:
+		if event.button_index == MOUSE_BUTTON_LEFT:
+			if event.pressed:
+				is_dragging = true
+				drag_start_position = event.position
+				drag_start_offset + map_pan_offset
+			else:
+				is_dragging = false
+	
+	elif event is InputEventMouseMotion and is_dragging:
+		map_pan_offset = drag_start_offset + (
+			event.position - drag_start_position
+		)
+		queue_redraw()

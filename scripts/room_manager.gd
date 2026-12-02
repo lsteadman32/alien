@@ -23,6 +23,7 @@ const SHIP_CONNECTIONS := {
 		["KinshipAirlock", "EVAPrepRoom"],
 		["EVAPrepRoom", "MedicalBay"],
 		["EVAPrepRoom", "Security"],
+		["EVAPrepRoom", "CentralAtrium"],
 		["MedicalBay", "FitnessCenter"],
 		["MedicalBay", "MedStorage"],
 		["FitnessCenter", "Laundry"],

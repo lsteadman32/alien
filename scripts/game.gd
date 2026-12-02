@@ -219,8 +219,11 @@ func load_game() -> bool:
 
 func _toggle_map() -> void:
 	map_display.visible = not map_display.visible
-	map_display.set_current_room(command_processor.current_room)
-
+	
+	if map_display.visible:
+		map_display.set_current_room(command_processor.current_room)
+		map_display.center_on_current_room()
+	
 func _on_player_moved(_previous_room: GameRoom, new_room: GameRoom) -> void:
 	map_display.set_current_room(new_room)
 	smoke_particles.emitting = new_room.smoke_enabled
@@ -229,6 +232,7 @@ func _on_player_moved(_previous_room: GameRoom, new_room: GameRoom) -> void:
 func _open_map() -> void:
 	map_display.show()
 	map_display.set_current_room(command_processor.current_room)
+	map_display.center_on_current_room()
 
 func _update_room_sparks(room: GameRoom) -> void:
 	if room.sparks_enabled and not room.sparks_played:
