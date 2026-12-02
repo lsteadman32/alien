@@ -126,6 +126,8 @@ func process_command(_input: String) -> String:
 func go(second_word: String) -> String:
 	if second_word == "":
 		return "Go where?"
+	if second_word in ["up", "down"]:
+		return climb(second_word)
 	if second_word == "back":
 		if previous_room == null:
 			return "There's nowhere to go back to"

@@ -55,7 +55,7 @@ func _process(_delta: float) -> void:
 	if pause_key_armed and Input.is_action_just_pressed("pause"):
 		pause_key_armed = false
 		
-		if visible:
+		if get_parent().visible:
 			resume_requested.emit()
 		else:
 			pause_requested.emit()

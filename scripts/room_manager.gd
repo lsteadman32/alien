@@ -29,7 +29,18 @@ const SHIP_CONNECTIONS := {
 		["FitnessCenter", "Laundry"],
 		["Security", "SecurityStorage"],
 		["Laundry", "CentralAtrium"],
-		["FitnessCenter", "CentralAtrium"]
+		["FitnessCenter", "CentralAtrium"],
+		["CentralAtrium", "ObservationDeck"],
+		["CentralAtrium", "Kitchen"],
+		["CentralAtrium", "CrewLounge"],
+		["Kitchen", "CrewLounge"],
+		["ObservationDeck", "CrewLounge"],
+		["CrewLounge", "ResearchCrewQuarters"],
+		["ResearchCrewQuarters", "OfficerQuarters"],
+		["OfficerQuarters", "AdminOffices"],
+		["AdminOffices", "EngineeringAuxStorage"],
+		["EngineeringAuxStorage", "ElectricalRoom"],
+		["EngineeringAuxStorage", "Stairway1"]
 	]
 }
 
