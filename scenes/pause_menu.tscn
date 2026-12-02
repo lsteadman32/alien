@@ -14,7 +14,7 @@ corner_radius_bottom_right = 10
 corner_radius_bottom_left = 10
 
 [node name="PauseLayer" type="CanvasLayer" unique_id=205017505]
-process_mode = 2
+process_mode = 3
 layer = 20
 follow_viewport_enabled = true
 
