@@ -8,6 +8,7 @@ signal player_moved(previous_room: GameRoom, new_room: GameRoom)
 signal player_made_noise(intensity: int)
 signal map_requested
 signal inventory_requested
+signal objective_completed(objective_title: String)
 
 const COMMANDS := ["go", "climb", "wait","help", "look", "take", "get", "drop", "hide", "leave", "inventory", "examine", "map", "investigate", "inspect", "unlock", "lock", "use", "access", "back"]
 

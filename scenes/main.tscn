@@ -22,6 +22,7 @@
 [ext_resource type="Script" uid="uid://d0jnwgifvvgml" path="res://scripts/spark_trails.gd" id="19_0ld40"]
 [ext_resource type="AudioStream" uid="uid://byx5eteyquj76" path="res://assets/audio/freesound_community-fluorescent-lightbulb-break-37391.mp3" id="20_gqmmt"]
 [ext_resource type="PackedScene" uid="uid://c182f1cqcru0n" path="res://scenes/inventory.tscn" id="21_yc10j"]
+[ext_resource type="Script" uid="uid://bqkyrvq18xsw0" path="res://scenes/ship_systems_manager.gd" id="23_pm3ni"]
 
 [sub_resource type="Resource" id="Resource_jkv2x"]
 script = ExtResource("4_a8y0u")
@@ -1539,6 +1540,9 @@ layer = 30
 
 [node name="Inventory" parent="InventoryLayer" unique_id=913505244 instance=ExtResource("21_yc10j")]
 visible = false
+
+[node name="ShipSystemsManager" type="Node" parent="." unique_id=1506505197]
+script = ExtResource("23_pm3ni")
 
 [connection signal="text_submitted" from="TextEditorGUI/GUI/MarginContainer/Rows/InputArea/HBoxContainer/Input" to="." method="_on_input_text_submitted"]
 [connection signal="text_submitted" from="TextEditorGUI/GUI/MarginContainer/Rows/InputArea/HBoxContainer/Input" to="TextEditorGUI/GUI/MarginContainer/Rows/InputArea/HBoxContainer/Input" method="_on_text_submitted"]

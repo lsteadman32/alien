@@ -19,6 +19,7 @@ func add_secondary_objective(title: String, description: String) -> void:
 		"description": description,
 		"completed": false
 	})
+	objectives_updated.emit()
 
 func complete_primary_objective() -> void:
 	if primary_objective.is_empty():

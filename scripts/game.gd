@@ -24,9 +24,9 @@ const Response = preload("res://scenes/response.tscn")
 @onready var crt_overlay: ColorRect = $TextEditorGUI/GUI/ScanLines
 @onready var inventory_screen = $InventoryLayer/Inventory
 @onready var objective_manager = $ObjectiveManager
-@onready var objective_header: Label = $TextEditorGUI/GUI/ObjectivePanelPosition/ObjectivePanel/MarginContainer/ObjectiveContent/ObjectiveHeader
-@onready var primary_objective: Label = $TextEditorGUI/GUI/ObjectivePanelPosition/ObjectivePanel/MarginContainer/ObjectiveContent/PrimaryObjective
-@onready var secondary_objectives = $TextEditorGUI/GUI/ObjectivePanelPosition/ObjectivePanel/MarginContainer/ObjectiveContent/SecondaryObjectives
+@onready var objective_header: Label = $TextEditorGUI/GUI/ObjectivePanelPosition/ObjectivePanel/ObjectiveMargin/ObjectiveContent/ObjectiveHeader
+@onready var primary_objective: Label = $TextEditorGUI/GUI/ObjectivePanelPosition/ObjectivePanel/ObjectiveMargin/ObjectiveContent/PrimaryObjective
+@onready var secondary_objectives = $TextEditorGUI/GUI/ObjectivePanelPosition/ObjectivePanel/ObjectiveMargin/ObjectiveContent/SecondaryObjectives
 
 var equipment_states: Dictionary = {}
 

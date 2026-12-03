@@ -1,0 +1,31 @@
+extends Node
+
+
+signal ship_power_failed
+signal ship_power_restored
+
+var kinship_main_power: bool = true
+var kinship_emergency_power: bool = true
+var kinship_outage_triggered: bool = true
+var kinship_undocking_available: bool = false
+
+func trigger_kinship_outage() -> void:
+	if kinship_outage_triggered:
+		return
+	
+	kinship_outage_triggered = true
+	kinship_main_power = false
+	
+	ship_power_failed.emit()
+
+func restore_kinship_power() -> void:
+	if not kinship_outage_triggered:
+		return
+	
+	if kinship_main_power:
+		return
+	
+	kinship_main_power = true
+	kinship_undocking_available = true
+	
+	ship_power_restored.emit()
