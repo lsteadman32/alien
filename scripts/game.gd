@@ -23,6 +23,10 @@ const Response = preload("res://scenes/response.tscn")
 @onready var room_darkness_fade_time: float = .5
 @onready var crt_overlay: ColorRect = $TextEditorGUI/GUI/ScanLines
 @onready var inventory_screen = $InventoryLayer/Inventory
+@onready var objective_manager = $ObjectiveManager
+@onready var objective_header: Label = $TextEditorGUI/GUI/ObjectivePanelPosition/ObjectivePanel/MarginContainer/ObjectiveContent/ObjectiveHeader
+@onready var primary_objective: Label = $TextEditorGUI/GUI/ObjectivePanelPosition/ObjectivePanel/MarginContainer/ObjectiveContent/PrimaryObjective
+@onready var secondary_objectives = $TextEditorGUI/GUI/ObjectivePanelPosition/ObjectivePanel/MarginContainer/ObjectiveContent/SecondaryObjectives
 
 var equipment_states: Dictionary = {}
 
@@ -49,7 +53,21 @@ func _ready() -> void:
 	tween.chain().tween_property(glow, "modulate:a", 0.3, 2.0)
 	tween.tween_property(glow, "scale", Vector2.ONE, 2.0)
 
-
+	objective_manager.objectives_updated.connect(_refresh_objectives)
+	objective_manager.set_primary_objectives(
+		"Restore Ship Power",
+		"Investigate the power failure and restore the main electrical systems."
+	)
+	objective_manager.add_secondary_objective(
+		"Investigate the Cryo Chamber",
+		"Examine the damaged cryogenic equipment."
+	)
+	objective_manager.add_secondary_objective(
+		"Access the Thessaly Database",
+		"Locate a functioning terminal and review the ship's records."
+	)
+	_refresh_objectives()
+	
 	command_processor.response_generated.connect(handle_response_generated)
 	command_processor.inventory_requested.connect(_open_inventory)
 	inventory_screen.inventory_closed.connect(_return_to_terminal)
@@ -276,3 +294,25 @@ func _on_item_toggled(item_id: String, is_active: bool) -> void:
 	
 	if item_id == "headlamp":
 		_set_room_darkness(command_processor.current_room.darkness_enabled)
+
+func _refresh_objectives() -> void:
+	if objective_manager.primary_objective.is_empty():
+		primary_objective.text = "Awaiting mission parameters . . ."
+	else:
+		var primary = objective_manager.primary_objective
+		var status = "[COMPLETE] " if primary["completed"] else ""
+		primary_objective.text = status + primary["title"] + "\n" + primary["description"]
+	
+	for child in secondary_objectives.get_children():
+		child.queue_free()
+	
+	for objective in objective_manager.secondary_objectives:
+		var objective_label = Label.new()
+		
+		var status = "[COMPLETE] " if objective["completed"] else "• "
+		objective_label.text = status + objective["title"] + "\n" + objective["description"]
+		objective_label.autowrap_mode = TextServer.AUTOWRAP_WORD
+		objective_label.add_theme_color_override("font_color", Color("#D0D8CC"))
+		objective_label.add_theme_font_size_override("font_size", 12)
+		
+		secondary_objectives.add_child(objective_label)
