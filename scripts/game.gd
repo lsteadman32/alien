@@ -28,6 +28,7 @@ const Response = preload("res://scenes/response.tscn")
 @onready var primary_objective: Label = $TextEditorGUI/GUI/ObjectivePanelPosition/ObjectivePanel/ObjectiveMargin/ObjectiveContent/PrimaryObjective
 @onready var secondary_objectives = $TextEditorGUI/GUI/ObjectivePanelPosition/ObjectivePanel/ObjectiveMargin/ObjectiveContent/SecondaryObjectives
 @onready var ship_systems_manager = $ShipSystemsManager
+@onready var objective_panel: PanelContainer = $TextEditorGUI/GUI/ObjectivePanelPosition/ObjectivePanel
 
 var equipment_states: Dictionary = {}
 
@@ -41,7 +42,8 @@ func _ready() -> void:
 	$PauseLayer/PauseRoot.pause_requested.connect(pauseMenu)
 	
 	scroll.get_v_scroll_bar().changed.connect(_scroll_to_bottom)
-
+	
+	objective_panel.visible = false
 	
 	## glow effect
 	glow.pivot_offset = glow.size / 2.0
@@ -101,6 +103,21 @@ func _ready() -> void:
 	#xenomorph.debug_pathfinding(
 	#	room_manager.get_node("CryoChamber") as GameRoom
 	#)
+
+func show_objective_panel() -> void:
+	objective_panel.visible = true
+	
+	var tween := create_tween()
+	tween.set_trans(Tween.TRANS_CUBIC)
+	tween.set_ease(Tween.EASE_OUT)
+	
+	objective_panel.position.y = -220.0
+	tween.tween_property(
+		objective_panel,
+		"position:y",
+		20.0,
+		0.8
+	)
 
 func _on_kinship_power_failed() -> void:
 	print("KINSHIP ALERT: MAIN POWER FAILURE DETECTED")
@@ -195,6 +212,11 @@ func _on_input_text_submitted(_new_text: String) -> void:
 	
 	var input_response = InputResponse.instantiate()
 	var masked: bool =  command_processor.awaiting_password
+	var was_awaiting_name: bool = command_processor.awaiting_name
+	
+	if was_awaiting_name and not command_processor.awaiting_name:
+		show_objective_panel()
+	
 	var response = command_processor.process_command(_new_text)
 	var response_label = input_response.get_node("Response")
 	

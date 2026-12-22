@@ -118,6 +118,8 @@ func process_command(_input: String) -> String:
 			return wait_turn()
 		"use", "access":
 			return use_terminal(second_word)
+		"pda":
+			return use_terminal("pda")
 		"examine", "investigate", "inspect", "x":
 			return examine(second_word)
 		"look", "l":
@@ -305,6 +307,7 @@ func use_terminal(target: String) -> String:
 		"----------------------------------------------\n" + \
 		"PERSONAL NOTES\n\n" + \
 		"Commands:\n" + \
+		"documetns - View archived personnel documents\n" + \
 		"notes - View saved notes\n" + \
 		"note add [text] - Write a note\n" + \
 		"note delete [number] - Delete a note\n" + \
@@ -424,6 +427,7 @@ func pda_input(text: String) -> String:
 			response += "- " + document["title"] + "\n"
 		
 		response += "\nType 'read' followed by the document name to access the desired document."
+		return response
 		
 	if command == "notes" or command == "view notes" or command == "list notes":
 		if pda_notes.is_empty():
@@ -457,18 +461,19 @@ func pda_input(text: String) -> String:
 		pda_notes.remove_at(index)
 		return "NOTE DELETED."
 	
-	if command in ["read assignment", "read kinship assignment"]:
+	if command in ["read assignment", "read kinship assignment", "read kinship investigation assignment"]:
 		if not pda_documents.has("kinship_assignment"):
 			return "DOCUMENT NOT FOUND."
 		
-		objective_manager.complete_primary_objectives()
-		objective_manager.set_primary_objective(
+		objective_manager.complete_primary_objective()
+		objective_manager.set_primary_objectives(
 			"Investigate the Kinship",
 			"The assignment file identifies the Kinship as your destination. Explore the Thessaly to find a way into the USCSS Kinship Research Vessel."
 		)
 		return pda_documents["kinship_assignment"]["content"]
 		
 	return "Unrecognized PDA command. Type 'help' for available commands."
+	
 
 func hide(target: String = "") -> String:
 	if is_hiding:
