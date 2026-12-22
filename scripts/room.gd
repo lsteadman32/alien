@@ -66,6 +66,8 @@ func describe(full: bool = true) -> String:
 	var text := "%s\n%s" % [room_name, desc]
 	if items.size() > 0:
 		text += "\n\nYou see: " + ", ".join(items).to_upper()
+	if interactable_objects.size() > 0:
+		text += "\n\nYou notice: " + ", ".join(interactable_objects).to_upper()
 	var labels: Array[String] = []
 	for e in visible_exits():
 		var label: String = e
@@ -187,3 +189,12 @@ func unsecure_exit(query: String) -> bool:
 	other.secured_exits.erase(room_name.to_lower())
 	
 	return true
+
+func has_interactable_object(query: String) -> bool:
+	var normalized := query.to_lower().strip_edges()
+	
+	for object_name in interactable_objects:
+		if object_name.to_lower() == normalized:
+			return true
+	
+	return false

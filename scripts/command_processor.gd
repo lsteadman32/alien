@@ -308,6 +308,9 @@ func use_item_on_target(item_target: String, object_target: String) -> String:
 	if current_room.room_name != "Coolant Filtration Plant":
 		return "There is nothing here that requires that."
 	
+	if not current_room.has_interactable_object("coolant valve"):
+		return "There is no coolant valve here."
+	
 	if item_target.to_lower() != "wrench" or object_target.to_lower() not in ["coolant valve", "valve"]:
 		return "That doesn't seem to work."
 	

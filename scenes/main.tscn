@@ -862,6 +862,7 @@ grow_vertical = 1
 ship_id = "kinship"
 map_position = Vector2i(1300, -600)
 room_name = "Coolant Filtration Plant"
+interactable_objects = Array[String](["coolant valve"])
 
 [node name="ReactorMonitoring" parent="RoomManager/USCSS_Kinship/SubDeck" unique_id=1672558479 instance=ExtResource("3_jyhfs")]
 visible = true
