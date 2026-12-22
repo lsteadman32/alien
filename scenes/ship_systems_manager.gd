@@ -6,7 +6,7 @@ signal ship_power_restored
 
 var kinship_main_power: bool = true
 var kinship_emergency_power: bool = true
-var kinship_outage_triggered: bool = true
+var kinship_outage_triggered: bool = false
 var kinship_undocking_available: bool = false
 
 func trigger_kinship_outage() -> void:

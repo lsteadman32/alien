@@ -40,7 +40,9 @@ const SHIP_CONNECTIONS := {
 		["OfficerQuarters", "AdminOffices"],
 		["AdminOffices", "EngineeringAuxStorage"],
 		["EngineeringAuxStorage", "ElectricalRoom"],
-		["EngineeringAuxStorage", "Stairway1"]
+		["EngineeringAuxStorage", "Stairway1"],
+		
+		["Stairway1", "DeckAccess"]
 	]
 }
 
