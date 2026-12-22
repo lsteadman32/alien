@@ -1,6 +1,6 @@
 extends Node
 
-@export var objective_manager = get_parent().get_node("ObjectiveManager")
+@onready var objective_manager = get_parent().get_node("ObjectiveManager")
 @export var item_data: Array [ItemData] = []
 
 
@@ -410,10 +410,20 @@ func pda_input(text: String) -> String:
 		"----------------------------------------------\n" + \
 		"PERSONAL NOTES\n\n" + \
 		"Commands:\n" + \
+		"documents - View archived personnel documents\n" + \
 		"notes - View saved notes\n" + \
 		"note add [text] - Write a note\n" + \
 		"note delete [number] - Delete a note\n" + \
 		"close - Close PDA session"
+	
+	if command in ["documents", "archives", "archived documents"]:
+		var response := "ARCHIVED DOCUMENTS\n\n"
+		
+		for document_id in pda_documents:
+			var document: Dictionary = pda_documents[document_id]
+			response += "- " + document["title"] + "\n"
+		
+		response += "\nType 'read' followed by the document name to access the desired document."
 		
 	if command == "notes" or command == "view notes" or command == "list notes":
 		if pda_notes.is_empty():
