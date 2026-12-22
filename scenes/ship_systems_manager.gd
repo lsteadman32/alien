@@ -29,3 +29,9 @@ func restore_kinship_power() -> void:
 	kinship_undocking_available = true
 	
 	ship_power_restored.emit()
+
+func is_room_powered(room: GameRoom) -> bool:
+	if room.ship_id == "kinship":
+		return kinship_main_power
+	
+	return true

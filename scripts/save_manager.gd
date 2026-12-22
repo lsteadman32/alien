@@ -42,6 +42,11 @@ func save_game(game: Node) -> bool:
 		"starting_room": _room_name(creature.starting_room)
 	}
 
+	var objective_data := {
+		"primary": game.objective_manager.primary_objective,
+		"secondary": game.objective_manager.secondary_objectives
+	}
+
 	# Assemble the complete save.
 	var save_data := {
 		"player_name": command_processor.player_name,
@@ -49,6 +54,7 @@ func save_game(game: Node) -> bool:
 		"previous_room": _room_name(command_processor.previous_room),
 		"inventory": command_processor.inventory,
 		"pda_notes": command_processor.pda_notes,
+		"objectives": objective_data,
 		"rooms": room_data,
 		"xenomorph": creature_data
 	}
@@ -109,6 +115,18 @@ func load_game(game: Node) -> bool:
 
 	for note in save_data.get("pda_notes", []):
 		command_processor.pda_notes.append(str(note))
+
+	var objective_data : Dictionary = save_data.get("objectives", {})
+	var objective_manager = game.objective_manager
+	
+	if not objective_data.is_empty():
+		objective_manager.primary_objective = objective_data.get("primary", {})
+		objective_manager.secondary_objectives.clear()
+		
+		for objective in objective_data.get("secondary", []):
+			objective_manager.secondary_objectives.append(objective)
+		
+		objective_manager.objectives_updated.emit()
 
 	command_processor.current_room = loaded_room
 	command_processor.previous_room = _find_room(

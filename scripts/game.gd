@@ -56,8 +56,8 @@ func _ready() -> void:
 
 	objective_manager.objectives_updated.connect(_refresh_objectives)
 	objective_manager.set_primary_objectives(
-		"Restore Ship Power",
-		"Investigate the power failure and restore the main electrical systems."
+		"Locate Information",
+		"You've awoken from cryosleep with a massive headache. All you can remember is your name. Explore your surroundings to determine your purpose on this vessel."
 	)
 	objective_manager.add_secondary_objective(
 		"Investigate the Cryo Chamber",
@@ -104,9 +104,25 @@ func _ready() -> void:
 
 func _on_kinship_power_failed() -> void:
 	print("KINSHIP ALERT: MAIN POWER FAILURE DETECTED")
+	
+	_update_room_sparks(command_processor.current_room)
+	
+	objective_manager.complete_primary_objective()
+	objective_manager.set_primary_objectives(
+		"Restore Main Power to the Kinship",
+		"Locate the power distribution system and restore the Kinship's main electrical systems."
+	)
 
 func _on_kinship_power_restored() -> void:
 	print("KINSHIP ALERT: MAIN POWER RESTORED")
+	
+	_update_room_sparks(command_processor.current_room)
+	
+	objective_manager.complete_primary_objective()
+	objective_manager.set_primary_objectives(
+		"Undock from the Kinship",
+		"Restore the connection between the Kinship and Thessaly's docking systems, then initiate undocking."
+	)
 
 func _load_pending_save() -> void:
 	if load_game():
@@ -249,6 +265,9 @@ func _on_player_moved(_previous_room: GameRoom, new_room: GameRoom) -> void:
 	map_display.set_current_room(new_room)
 	smoke_particles.emitting = new_room.smoke_enabled
 	_update_room_sparks(new_room)
+	
+	if new_room.room_name == "kinship" and new_room.room_name == "Xenobiology Lab":
+		ship_systems_manager.trigger_kinship_outage()
 
 func _open_map() -> void:
 	map_display.show()
@@ -260,7 +279,12 @@ func _update_room_sparks(room: GameRoom) -> void:
 		scripted_spark_trails.trigger_screen_burst()
 		room.sparks_played = true
 	
-	_set_room_darkness(room.darkness_enabled)
+	var room_is_dark: bool = (
+		room.darkness_enabled
+		or not ship_systems_manager.is_room_powered(room)
+	)
+	
+	_set_room_darkness(room_is_dark)
 
 func _set_room_darkness(enabled: bool) -> void:
 	print("DARKNESS FUNCTION: Enabled = ", enabled)

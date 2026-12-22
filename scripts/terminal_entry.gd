@@ -5,3 +5,4 @@ class_name TerminalEntry
 @export_multiline var text := ""
 @export var unlocks_exit := ""
 @export var unlocks_room := ""
+@export var action := ""
