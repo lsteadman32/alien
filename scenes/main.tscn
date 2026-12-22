@@ -1410,8 +1410,8 @@ horizontal_scroll_mode = 0
 scroll_horizontal_by_default = true
 
 [node name="HistoryRows" type="VBoxContainer" parent="TextEditorGUI/GUI/MarginContainer/Rows/GameInfo/Scroll" unique_id=486041557]
+custom_minimum_size = Vector2(825, 0)
 layout_mode = 2
-size_flags_horizontal = 3
 size_flags_vertical = 3
 theme_override_constants/separation = 20
 

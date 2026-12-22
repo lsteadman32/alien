@@ -27,6 +27,7 @@ const Response = preload("res://scenes/response.tscn")
 @onready var objective_header: Label = $TextEditorGUI/GUI/ObjectivePanelPosition/ObjectivePanel/ObjectiveMargin/ObjectiveContent/ObjectiveHeader
 @onready var primary_objective: Label = $TextEditorGUI/GUI/ObjectivePanelPosition/ObjectivePanel/ObjectiveMargin/ObjectiveContent/PrimaryObjective
 @onready var secondary_objectives = $TextEditorGUI/GUI/ObjectivePanelPosition/ObjectivePanel/ObjectiveMargin/ObjectiveContent/SecondaryObjectives
+@onready var ship_systems_manager = $ShipSystemsManager
 
 var equipment_states: Dictionary = {}
 
@@ -76,6 +77,8 @@ func _ready() -> void:
 	command_processor.player_made_noise.connect(xenomorph.report_noise)
 	command_processor.player_moved.connect(_on_player_moved)
 	xenomorph.xenomorph_event.connect(_on_xenomorph_event)
+	ship_systems_manager.ship_power_failed.connect(_on_kinship_power_failed)
+	ship_systems_manager.ship_power_restored.connect(_on_kinship_power_restored)
 	
 	var starting_room: GameRoom = room_manager.get_node("USCSS_Thessaly/Deck1/CryoChamber")
 	smoke_particles.emitting = starting_room.smoke_enabled
@@ -98,6 +101,12 @@ func _ready() -> void:
 	#xenomorph.debug_pathfinding(
 	#	room_manager.get_node("CryoChamber") as GameRoom
 	#)
+
+func _on_kinship_power_failed() -> void:
+	print("KINSHIP ALERT: MAIN POWER FAILURE DETECTED")
+
+func _on_kinship_power_restored() -> void:
+	print("KINSHIP ALERT: MAIN POWER RESTORED")
 
 func _load_pending_save() -> void:
 	if load_game():
