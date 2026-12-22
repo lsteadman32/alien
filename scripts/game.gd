@@ -107,17 +107,16 @@ func _ready() -> void:
 func show_objective_panel() -> void:
 	objective_panel.visible = true
 	
+	objective_panel.offset_top = -220.0
+	objective_panel.offset_bottom = -20.0
+	
 	var tween := create_tween()
 	tween.set_trans(Tween.TRANS_CUBIC)
 	tween.set_ease(Tween.EASE_OUT)
+	tween.set_parallel(true)
 	
-	objective_panel.position.y = -220.0
-	tween.tween_property(
-		objective_panel,
-		"position:y",
-		20.0,
-		0.8
-	)
+	tween.tween_property(objective_panel, "offset_top", 20.0, 0.8)
+	tween.tween_property(objective_panel, "offset_bottom", 220.0, 0.8)
 
 func _on_kinship_power_failed() -> void:
 	print("KINSHIP ALERT: MAIN POWER FAILURE DETECTED")
@@ -214,11 +213,13 @@ func _on_input_text_submitted(_new_text: String) -> void:
 	var masked: bool =  command_processor.awaiting_password
 	var was_awaiting_name: bool = command_processor.awaiting_name
 	
-	if was_awaiting_name and not command_processor.awaiting_name:
-		show_objective_panel()
+
 	
 	var response = command_processor.process_command(_new_text)
 	var response_label = input_response.get_node("Response")
+	
+	if was_awaiting_name and not command_processor.awaiting_name:
+		show_objective_panel()
 	
 	if response_label.has_signal("typing_finished"):
 		response_label.typing_finished.connect(
