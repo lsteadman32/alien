@@ -117,6 +117,12 @@ func process_command(_input: String) -> String:
 		"wait":
 			return wait_turn()
 		"use", "access":
+			if second_word.to_lower().contains(" on "):
+				var use_parts = second_word.split(" on ", false, 1)
+				return use_item_on_target(
+					use_parts[0].strip_edges(),
+					use_parts[1].strip_edges()
+				)
 			return use_terminal(second_word)
 		"pda":
 			return use_terminal("pda")
@@ -297,6 +303,27 @@ func examine(query: String) -> String:
 	print("desc=[", data.item_description, "]")
 
 	return data.item_description.replace("{name}", player_name)
+
+func use_item_on_target(item_target: String, object_target: String) -> String:
+	if current_room.room_name != "Coolant Filtration Plant":
+		return "There is nothing here that requires that."
+	
+	if item_target.to_lower() != "wrench" or object_target.to_lower() not in ["coolant valve", "valve"]:
+		return "That doesn't seem to work."
+	
+	var systems = get_parent().get_node_or_null("ShipSystemsManager")
+	
+	if systems == null:
+		return "ERROR: Ship systems unavailable."
+	
+	if systems.kinship_coolant_valve_repaired:
+		return "The coolant valve has already been secured."
+	
+	if not inventory.has("wrench"):
+		return "You don't have the necessary tool."
+	
+	systems.kinship_coolant_valve_repaired = true
+	return "You use the wrench to tighten the coolant valve. The fitting holds firm. Coolant pressure should now be stable enough for the reactor to cycle."
 
 func use_terminal(target: String) -> String:
 	if target == "pda":

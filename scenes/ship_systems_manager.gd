@@ -8,6 +8,7 @@ var kinship_main_power: bool = true
 var kinship_emergency_power: bool = true
 var kinship_outage_triggered: bool = false
 var kinship_undocking_available: bool = false
+var kinship_coolant_valve_repaired: bool = false
 
 func trigger_kinship_outage() -> void:
 	if kinship_outage_triggered:
