@@ -36,6 +36,7 @@ var sparks_played: bool = false
 var ladder_exits: Array[String] = []
 var stair_exits: Array[String] = []
 @export var items: Array[String] = []
+@export var interactable_objects: Array[String] = []
 @export var ambient_sound: AudioStream
 @export var background: Texture2D
 @export var terminals: Array[GameTerminal] = []

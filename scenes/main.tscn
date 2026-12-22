@@ -109,6 +109,7 @@ metadata/_custom_type_script = "uid://v17r7ywcmxbo"
 script = ExtResource("7_trceg")
 command = "restore system power"
 text = "MAIN POWER RESTORATION SEQUENCE INITIATED."
+action = "restore_kinship_power"
 metadata/_custom_type_script = "uid://dpb2fp3wv12bp"
 
 [sub_resource type="Resource" id="Resource_pm3ni"]

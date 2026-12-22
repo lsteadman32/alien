@@ -23,6 +23,9 @@ func restore_kinship_power() -> void:
 	if not kinship_outage_triggered:
 		return
 	
+	if not kinship_coolant_valve_repaired:
+		return
+	
 	if kinship_main_power:
 		return
 	

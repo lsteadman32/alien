@@ -376,6 +376,18 @@ func terminal_input(text: String) -> String:
 	if e == null:
 		return "Unkown entry. Available: " + list_entries(active_terminal)
 	var result: String = e.text.replace("{name}", player_name)
+	
+	if e.action == "restore_kinship_power":
+		var systems = get_parent().get_node_or_null("ShipSystemsManager")
+		
+		if systems == null:
+			return "ERROR: Ship systems unavailable."
+		
+		if not systems.kinship_coolant_valve_repaired:
+			return "MAIN POWER CYCLING ABORTED.\nCOOLANT PRESSURE BELOW MINIMUM THRESHOLD.\nINSPECT COOLANT FILTRATION VALVE BEFORE PROCEEDING."
+		
+		systems.restore_kinship_power()
+	
 	if e.unlocks_exit != "":
 		var target: GameRoom = current_room
 		if e.unlocks_room != "":
