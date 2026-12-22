@@ -1,5 +1,6 @@
 extends Node
 
+@export var objective_manager = get_parent().get_node("ObjectiveManager")
 @export var item_data: Array [ItemData] = []
 
 
@@ -18,6 +19,12 @@ var inventory: Array[String] = []
 var active_terminal: GameTerminal
 var active_pda: bool = false
 var pda_notes: Array[String] = []
+var pda_documents: Dictionary = {
+	"kinship_assignment": {
+		"title": "KINSHIP INVESTIGATION ASSIGNMENT",
+		"content": "RESTRICTED PERSONNEL FILE\n\nAssignment: Kinship Research Vessel\n\nThe USCSS Kinship has gone dark. No communications have been successful for 86 days.\nDue to the nature of the research conducted on the vessel, the use of caution is highly recommended.\nDetermine the cause of the communications blackout. Further instructions are pending."
+	}
+}
 var player_name := ""
 var awaiting_name := false
 var item_lookup := {}
@@ -439,6 +446,18 @@ func pda_input(text: String) -> String:
 		
 		pda_notes.remove_at(index)
 		return "NOTE DELETED."
+	
+	if command in ["read assignment", "read kinship assignment"]:
+		if not pda_documents.has("kinship_assignment"):
+			return "DOCUMENT NOT FOUND."
+		
+		objective_manager.complete_primary_objective()
+		objective_manager.set_primary_objective(
+			"Investigate the Kinship",
+			"The assignment file identifies the Kinship as your destination. Explore the Thessaly to find a way into the USCSS Kinship Research Vessel."
+		)
+		return pda_documents["kinship_assignment"]["content"]
+		
 	return "Unrecognized PDA command. Type 'help' for available commands."
 
 func hide(target: String = "") -> String:

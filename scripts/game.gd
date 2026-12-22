@@ -266,7 +266,7 @@ func _on_player_moved(_previous_room: GameRoom, new_room: GameRoom) -> void:
 	smoke_particles.emitting = new_room.smoke_enabled
 	_update_room_sparks(new_room)
 	
-	if new_room.room_name == "kinship" and new_room.room_name == "Xenobiology Lab":
+	if new_room.ship_id == "kinship" and new_room.room_name == "Xenobiology Lab":
 		ship_systems_manager.trigger_kinship_outage()
 
 func _open_map() -> void:
