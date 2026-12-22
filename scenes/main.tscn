@@ -1057,7 +1057,7 @@ deck_number = 2
 map_position = Vector2i(1100, -500)
 room_name = "Laboratory Quarantine"
 
-[node name="XenobiologyLab2" parent="RoomManager/USCSS_Kinship/Deck2" unique_id=237712434 instance=ExtResource("3_jyhfs")]
+[node name="XenobiologyLab" parent="RoomManager/USCSS_Kinship/Deck2" unique_id=237712434 instance=ExtResource("3_jyhfs")]
 visible = true
 anchors_preset = 0
 anchor_right = 0.0

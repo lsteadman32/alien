@@ -42,7 +42,8 @@ const SHIP_CONNECTIONS := {
 		["EngineeringAuxStorage", "ElectricalRoom"],
 		["EngineeringAuxStorage", "Stairway1"],
 		
-		["Stairway1", "DeckAccess"]
+		["DeckAccess", "AuxiliaryEngineeringStorage"],
+		["AuxiliaryEngineeringStorage", "XenobiologyLab"]
 	]
 }
 
@@ -101,7 +102,7 @@ func _ready() -> void:
 
 	#Stairway rooms.
 	var stairway1 := _find_ship_room("USCSS_Kinship", "Stairway1")
-	var stairway2 := _find_ship_room("USCSS_Kinship", "Stairway2")
+	var stairway2 := _find_ship_room("USCSS_Kinship", "DeckAccess")
 	
 	if stairway1 != null and stairway2 != null:
 		connect_stairs(stairway1, stairway2)
