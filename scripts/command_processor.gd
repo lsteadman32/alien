@@ -461,7 +461,7 @@ func pda_input(text: String) -> String:
 		if not pda_documents.has("kinship_assignment"):
 			return "DOCUMENT NOT FOUND."
 		
-		objective_manager.complete_primary_objective()
+		objective_manager.complete_primary_objectives()
 		objective_manager.set_primary_objective(
 			"Investigate the Kinship",
 			"The assignment file identifies the Kinship as your destination. Explore the Thessaly to find a way into the USCSS Kinship Research Vessel."
